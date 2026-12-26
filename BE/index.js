@@ -1,7 +1,4 @@
-const express = require("express");
-const app = express();
+"use strict";
 
-
-app.listen(3000,()=>{
-    console.log("server stated!!")
-})
+// Thin entry point — all bootstrap logic lives in src/server.js
+require("./src/server");

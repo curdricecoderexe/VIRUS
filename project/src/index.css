@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens — dark is the default; `.light` on <html> (toggled by ThemeContext,
+   persisted in localStorage) flips every semantic color at once. RGB triplets so
+   Tailwind's `<alpha-value>` opacity modifiers (bg-panel/5, border-line/10, ...) work. */
+:root {
+  --page: 0 0 0;
+  --panel: 255 255 255;
+  --line: 255 255 255;
+  --ink: 255 255 255;
+  --ink-soft: 226 232 240;
+  --muted: 156 163 175;
+  --muted-2: 107 114 128;
+  /* Always the opposite of --page/--ink — for the rare section that should
+     read as a deliberate contrast beat (e.g. a manifesto/pull-quote block)
+     regardless of which theme is active. */
+  --invert-bg: 250 250 250;
+  --invert-ink: 17 17 17;
+  /* Accent — the site's one "signal" color. Black/white rather than a hue,
+     so it stays the same family as --ink but always at full contrast:
+     white here in dark mode, black in light mode (defined below). */
+  --accent-400: 209 213 219;
+  --accent-500: 255 255 255;
+  --accent-600: 229 231 235;
+  --accent-900: 255 255 255;
+  color-scheme: dark;
+}
+
+:root.light {
+  --page: 250 250 250;
+  --panel: 0 0 0;
+  --line: 0 0 0;
+  --ink: 17 17 17;
+  --ink-soft: 55 65 81;
+  --muted: 82 82 82;
+  --muted-2: 115 115 115;
+  --invert-bg: 10 10 10;
+  --invert-ink: 255 255 255;
+  --accent-400: 55 65 81;
+  --accent-500: 0 0 0;
+  --accent-600: 31 41 55;
+  --accent-900: 0 0 0;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Fixed header is ~5.5rem tall — without this, jumping to a section tucks its
+     heading right under the nav bar. */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: rgb(var(--page));
+    transition: background-color 0.4s ease;
+  }
+}
+
+@layer utilities {
+  .animate-blink {
+    animation: blink 1s infinite;
+  }
+
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .backdrop-blur-xl {
+    backdrop-filter: blur(20px);
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--panel) / 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--accent-500) / 0.6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent-500) / 0.85);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient text — reserved for the hero name, not repeated on every heading */
+.gradient-text {
+  background: linear-gradient(45deg, #ffffff, #ff4646, #970000);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Section heading convention: clean white, wide-tracked, uppercase display face */
+.section-heading {
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating animation */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Glowing border effect */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #e4001b, #ff4646, #6e0000, #e4001b);
+  background-size: 400% 400%;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: gradient-rotate 3s linear infinite;
+  z-index: -1;
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+@keyframes gradient-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

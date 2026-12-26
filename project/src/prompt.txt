@@ -1,0 +1,102 @@
+i want to chnage my existing component named Projects.tsx
+
+where my projects are shown 
+
+here what i need is 
+
+
+
+1] Go-rental
+
+Vehile rental system with renter admin customer pages also it conatains analytical graphs and all crud operations 
+
+stack :, mern razorpay tailwindcss and many animation library 
+
+we can book a car for a required days ticker is genrated when the booking is completed also it contains all features of a complete vehile system we can get ticket also for booking like upcommming and other things
+
+
+
+
+
+live link  https://go-rental-user.netlify.app/
+
+
+
+fe  https://github.com/Sriramofficialsit/FE_GO_RENTAL
+
+
+be https://github.com/Sriramofficialsit/BE-GO_RENTAL
+
+
+
+
+personal project
+
+
+
+
+
+duration: "Apr 2024 – Jun 2025",
+    status: "Completed",
+
+
+
+2]  frutico ice creaam startup
+
+
+
+it have a 3 different dashboards admin saff customer 
+
+
+
+customer can book a ticket staff can redeem and admin can see all asctivities 
+
+its my freelancing project my huration jan - feb 2026
+
+mern tailwinds and some animation ibrary
+
+live link   https://ifrutico-main.netlify.app/log login pages
+https://ifrutico-main.netlify.app/admin live link
+
+fe https://github.com/Sriramofficialsit/FE-test
+
+be https://github.com/Sriramofficialsit/BE-test
+
+
+
+3] Ecommerce
+
+
+
+it have admin customer admin can add product and also the admin can track the orders payment gatway is integrated cod also avalale 
+
+
+
+live link https://ecommerce-mozp.netlify.app/
+
+sourse code https://github.com/Sriramofficialsit/ECommerce
+
+
+
+
+
+nextjs 
+
+pesonal site
+
+duratinon dec 2025 - feb 2026
+
+
+
+
+
+
+
+
+
+convert my date to a fully funtional Project.tsx i need complete code
+
+
+
+
+

@@ -1,0 +1,23 @@
+{
+  "name": "personalos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PersonalOS - a private personal operating system (MERN)",
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --prefix BE run dev",
+    "dev:web": "npm --prefix FE run dev",
+    "build": "npm --prefix FE run build",
+    "start": "npm --prefix BE start",
+    "install:all": "npm install && npm --prefix BE install && npm --prefix FE install",
+    "lint": "npm --prefix FE run lint",
+    "test": "npm --prefix BE test",
+    "security-review": "npm --prefix BE run security-review"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

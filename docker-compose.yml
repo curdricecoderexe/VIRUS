@@ -1,0 +1,52 @@
+# PersonalOS — full local/self-hosted stack.
+#
+#   cp BE/.env.example BE/.env   # fill in real secrets first
+#   docker compose up -d --build
+#   docker compose exec api npm run create:owner
+#
+# For a managed database (Mongo Atlas), delete the `mongo` service and set
+# MONGO_URI in BE/.env to the Atlas connection string.
+
+services:
+  mongo:
+    image: mongo:8.2
+    restart: unless-stopped
+    command: ["--wiredTigerCacheSizeGB", "0.5"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./BE
+    restart: unless-stopped
+    env_file: ./BE/.env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      MONGO_URI: mongodb://mongo:27017/personalos
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    expose:
+      - "4000"
+
+  web:
+    build:
+      context: ./FE
+      args:
+        VITE_API_URL: /api
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:
+  uploads:

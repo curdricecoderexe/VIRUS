@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+uploads
+storage
+tmp
+coverage
+*.log
+.git
+.DS_Store
